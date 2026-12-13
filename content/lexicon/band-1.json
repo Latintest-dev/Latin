@@ -177,7 +177,7 @@
 {"id":"demum","lemma":"demum","pos":"adv","gloss":"finally, at last; at length, in the end, eventually","parts":"demum","vocabOnly":true},
 {"id":"victor","lemma":"victor","pos":"noun","gloss":"conqueror; victor","parts":"victor, victoris (m)","vocabOnly":true,"gender":"m"},
 {"id":"aquila","lemma":"aquila","pos":"noun","gloss":"silver eagle on pole, standard of a legion; legion","parts":"aquila, aquilae (f)","vocabOnly":true,"gender":"f"},
-{"id":"qualis","lemma":"qualis","pos":"adj","gloss":"what kind/sort/condition (of); what is (he/it) like","parts":"qualis, quale","vocabOnly":true},
+{"id":"qualis","lemma":"quālis","pos":"adj","gloss":"what kind/sort/condition (of); what is (he/it) like","parts":"quālis, quāle","vocabOnly":true},
 {"id":"auctor","lemma":"auctor","pos":"noun","gloss":"seller, vendor; originator; historian; authority","parts":"auctor, auctoris (c)","vocabOnly":true,"gender":"c"},
 {"id":"mensis","lemma":"mensis","pos":"noun","gloss":"month","parts":"mensis (m)","vocabOnly":true,"gender":"m"},
 {"id":"vacuus","lemma":"vacuus","pos":"adj","gloss":"empty, vacant, unoccupied; devoid of, free of","parts":"vacuus, vacua, vacuum","vocabOnly":true},

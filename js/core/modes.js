@@ -12,7 +12,7 @@
 // ctx = { content, itemStates, skills, mistakes, now, scope, newTotal, newWords, tailWords, paused, follow, rng }
 // follow = 'path' (new sentences in the order of the plan, the default) or 'mix' (the tracks take turns).
 // newTotal = new sentences, newWords = new words taken from your lessons, tailWords = extra words from the frequency list.
-import { MAX_DUE, exerciseTypeFor, makeEntry, shuffle, strength, dueItems, newItems, unitUnlocked } from './scheduler.js';
+import { REVIEW_LIMIT, newShare, scaleNew, exerciseTypeFor, makeEntry, shuffle, strength, dueItems, newItems, unitUnlocked } from './scheduler.js';
 import { cellsOf, formSkill } from '../engine/forms.js';
 import { pathNew } from './path.js';
 
@@ -20,6 +20,8 @@ export const SPEED_COUNT = 10;    // sentences in a speed round
 export const CHAIN_COUNT = 12;    // changes in one run of a "Change it" drill
 export const REPLAY_MIN = 0.8;    // share of a unit that must be met before its replay button appears
 export const FORMS_COUNT = 10;    // questions in a forms practice
+export const SAY_COUNT = 8;       // sentences in a speaking round
+export const SAY_MIN = 4;         // sentences you must have met before the speaking round opens
 
 /** Seconds allowed for a typed answer in a speed round: generous for phone typing, tight enough to need recall. */
 export function speedLimitMs(la) { return 8000 + 450 * String(la).length; }
@@ -47,6 +49,12 @@ export function lessonWordCards(content, itemStates, newSentenceIds, limit) {
       }
     }
   };
+  // words you tapped for help while reading come first: they are the ones you actually needed
+  for (const id of Object.keys(itemStates)) {
+    if (!id.startsWith('look.')) continue;
+    const w = id.slice(5);
+    if (content.wordRank.has(w) && !have(w)) priority.set(w, -1);
+  }
   add(newSentenceIds, 0);
   for (const [id, st] of Object.entries(itemStates)) if (st.intro && content.lesson.itemWords.has(id)) add([id], 1);
   return [...priority.entries()]
@@ -72,7 +80,7 @@ function drillEntry(item, itemStates, mode, extra = {}) {
   return { itemId: item.id, lvl, learn: false, kind: mode, mode, nosched: true, type: exerciseTypeFor(lvl, () => 0, true), ...extra };
 }
 
-function buildContinue({ content, itemStates, now, newTotal = 6, newWords = 6, tailWords = 2, paused = [], follow = 'path', rng = Math.random }) {
+function buildContinue({ content, itemStates, now, reviewLimit = REVIEW_LIMIT, newTotal = 6, newWords = 6, tailWords = 2, paused = [], follow = 'path', rng = Math.random }) {
   const queue = [];
   const entryFor = (it, kind) => {
     const st = itemStates[it.id];
@@ -82,12 +90,12 @@ function buildContinue({ content, itemStates, now, newTotal = 6, newWords = 6, t
   const due = [];
   for (const pack of content.packs) due.push(...dueItems(pack.units.flatMap((u) => u.items), itemStates, now));
   due.sort((a, b) => itemStates[a.id].due - itemStates[b.id].due);
-  for (const it of due.slice(0, MAX_DUE)) queue.push(entryFor(it, 'review'));
-  // Hold back new material when there is a big review backlog; otherwise share the session's new-sentence
-  // budget between the tracks that are switched on, one at a time, so adding tracks never makes sessions longer.
+  for (const it of due.slice(0, reviewLimit)) queue.push(entryFor(it, 'review'));
+  // A backlog slows new material down (see newShare) and only a real pile-up stops it. The new-sentence budget is
+  // shared between the tracks that are switched on, one at a time, so adding tracks never makes sessions longer.
   // (Reviews always include every track, switched on or not.)
-  const backlog = due.length > MAX_DUE;
-  const budget = backlog ? 0 : newTotal;
+  const share = newShare(due.length, reviewLimit);
+  const budget = scaleNew(newTotal, share);
   // a word track (pack.json: "budget": "words") keeps a budget of its own, so thousands of words never crowd out sentences
   const open = content.packs.filter((p) => !paused.includes(p.id));
   if (follow === 'path' && content.stages) {
@@ -111,10 +119,11 @@ function buildContinue({ content, itemStates, now, newTotal = 6, newWords = 6, t
   // Words: first the words of this session's new sentences and of sentences you have met (lesson words), then a few
   // from the top of the frequency list (`tailWords`).
   for (const pack of open.filter((p) => p.budget === 'words')) {
-    const picked = lessonWordCards(content, itemStates, queue.filter((e) => e.kind === 'new').map((e) => e.itemId), backlog ? 0 : newWords);
+    const picked = lessonWordCards(content, itemStates, queue.filter((e) => e.kind === 'new').map((e) => e.itemId), scaleNew(newWords, share));
     for (const it of picked) queue.push(entryFor(it, 'new'));
     const taken = new Set(picked.map((it) => it.id));
-    for (const it of newItems(pack, itemStates, backlog ? 0 : tailWords + picked.length).filter((it) => !taken.has(it.id)).slice(0, backlog ? 0 : tailWords)) queue.push(entryFor(it, 'new'));
+    const tail = share === 1 ? tailWords : 0;   // frequency-list extras wait until the reviews are under control
+    for (const it of newItems(pack, itemStates, tail ? tail + picked.length : 0).filter((it) => !taken.has(it.id)).slice(0, tail)) queue.push(entryFor(it, 'new'));
   }
   if (!queue.length) {
     // nothing due, nothing new: practice ahead
@@ -124,7 +133,7 @@ function buildContinue({ content, itemStates, now, newTotal = 6, newWords = 6, t
   return queue;
 }
 
-function buildUnit({ content, itemStates, now, scope, newTotal = 6, rng = Math.random }) {
+function buildUnit({ content, itemStates, now, scope, reviewLimit = REVIEW_LIMIT, newTotal = 6, rng = Math.random }) {
   const queue = [];
   const pack = content.packs.find((p) => p.id === scope.packId);
   const unit = pack.units.find((u) => u.id === scope.unitId);
@@ -132,7 +141,7 @@ function buildUnit({ content, itemStates, now, scope, newTotal = 6, rng = Math.r
     const lvl = itemStates[it.id]?.lvl ?? 0;
     return makeEntry(it.id, lvl, !itemStates[it.id] || lvl < 2, kind, rng, it);
   };
-  for (const it of dueItems(unit.items, itemStates, now).slice(0, MAX_DUE)) queue.push(entryFor(it, 'review'));
+  for (const it of dueItems(unit.items, itemStates, now).slice(0, reviewLimit)) queue.push(entryFor(it, 'review'));
   for (const it of newItems(pack, itemStates, newTotal, scope.unitId)) queue.push(entryFor(it, 'new'));
   if (!queue.length) {
     const seen = unit.items.filter((it) => itemStates[it.id]?.intro);
@@ -195,8 +204,24 @@ function buildSpeed({ content, itemStates, rng = Math.random }) {
 }
 
 
+/**
+ * Speaking round: say the Latin aloud from the prompt, then compare and judge yourself. Sentences you can already write
+ * come first. It never moves the review schedule (`nostate`: self-grading is too generous to count as recall).
+ */
+function buildSay({ content, itemStates, rng = Math.random }) {
+  const met = [...content.itemsById.values()].filter((it) => !it.word && !it.form && itemStates[it.id]?.intro);
+  if (met.length < SAY_MIN) return [];
+  const ready = shuffle(met.filter((it) => itemStates[it.id].lvl >= 2), rng);
+  const rest = shuffle(met.filter((it) => itemStates[it.id].lvl < 2), rng);
+  const picked = [...ready, ...rest].slice(0, SAY_COUNT);
+  return picked.map((it, i) => ({
+    itemId: it.id, lvl: 2, learn: false, kind: 'say', mode: 'say', type: 'say', nosched: true, nostate: true, noretry: true,
+    step: i + 1, of: picked.length,
+  }));
+}
+
 /** A whole stage of the plan: what is due in its units, then new sentences from its open units, in the plan's order. */
-function buildStage({ content, itemStates, now, scope, newTotal = 6, rng = Math.random }) {
+function buildStage({ content, itemStates, now, scope, reviewLimit = REVIEW_LIMIT, newTotal = 6, rng = Math.random }) {
   const stage = content.stages.find((st) => st.id === scope.stageId);
   const entryFor = (it, kind) => {
     const lvl = itemStates[it.id]?.lvl ?? 0;
@@ -205,9 +230,10 @@ function buildStage({ content, itemStates, now, scope, newTotal = 6, rng = Math.
   const queue = [];
   const all = stage.units.flatMap((u) => u.unit.items);
   const due = dueItems(all, itemStates, now);
-  for (const it of due.slice(0, MAX_DUE)) queue.push(entryFor(it, 'review'));
-  if (due.length <= MAX_DUE) {
-    let left = newTotal;
+  for (const it of due.slice(0, reviewLimit)) queue.push(entryFor(it, 'review'));
+  const share = newShare(due.length, reviewLimit);
+  if (share) {
+    let left = scaleNew(newTotal, share);
     for (const { pack, unit } of stage.units) {
       if (left <= 0) break;
       const fresh = newItems(pack, itemStates, left, unit.id);
@@ -222,7 +248,7 @@ function buildStage({ content, itemStates, now, scope, newTotal = 6, rng = Math.
 }
 
 /** A session of word cards only: the ones due, then new lesson words, then a few from the frequency list. */
-function buildWords({ content, itemStates, now, newWords = 6, tailWords = 2, rng = Math.random }) {
+function buildWords({ content, itemStates, now, reviewLimit = REVIEW_LIMIT, newWords = 6, tailWords = 2, rng = Math.random }) {
   const pack = content.packs.find((p) => p.budget === 'words');
   const entryFor = (it, kind) => {
     const lvl = itemStates[it.id]?.lvl ?? 0;
@@ -230,12 +256,14 @@ function buildWords({ content, itemStates, now, newWords = 6, tailWords = 2, rng
   };
   const queue = [];
   const due = dueItems(pack.units.flatMap((u) => u.items).filter((it) => itemStates[it.id]?.intro), itemStates, now);
-  for (const it of due.slice(0, MAX_DUE)) queue.push(entryFor(it, 'review'));
-  if (due.length <= MAX_DUE) {
-    const picked = lessonWordCards(content, itemStates, [], newWords);
+  for (const it of due.slice(0, reviewLimit)) queue.push(entryFor(it, 'review'));
+  const share = newShare(due.length, reviewLimit);
+  if (share) {
+    const picked = lessonWordCards(content, itemStates, [], scaleNew(newWords, share));
     for (const it of picked) queue.push(entryFor(it, 'new'));
     const taken = new Set(picked.map((it) => it.id));
-    for (const it of newItems(pack, itemStates, tailWords + picked.length).filter((it) => !taken.has(it.id)).slice(0, tailWords)) queue.push(entryFor(it, 'new'));
+    const tail = share === 1 ? tailWords : 0;
+    for (const it of newItems(pack, itemStates, tail ? tail + picked.length : 0).filter((it) => !taken.has(it.id)).slice(0, tail)) queue.push(entryFor(it, 'new'));
   }
   return queue;
 }
@@ -347,6 +375,7 @@ export const MODES = {
   skill: { build: buildSkill },
   mistakes: { build: buildMistakes },
   speed: { drill: true, build: buildSpeed },
+  say: { drill: true, build: buildSay },
   wordquiz: { drill: true, build: buildWordQuiz },
   forms: { drill: true, build: buildForms },
   inuse: { drill: true, build: buildInUse },

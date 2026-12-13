@@ -21,6 +21,8 @@ export const SETTINGS = [
   { key: 'follow', group: 'What Continue does', type: 'choice', default: 'path', affects: ['continue'],
     options: [['path', 'Follow the Path'], ['mix', 'Mix all tracks']],
     label: 'New sentences come from', help: '“Follow the Path” takes them from the stage you are on. “Mix all tracks” takes turns between every open track.' },
+  { key: 'reviewLimit', group: 'What Continue does', type: 'choice', default: 20, affects: ['continue', 'lesson', 'words'], options: [10, 20, 30, 50],
+    label: 'Reviews per session', help: 'The most reviews one session holds. With more waiting, new material comes at half speed; with more than three sessions’ worth, it pauses.' },
   { key: 'newTotal', group: 'What Continue does', type: 'choice', default: 6, affects: ['continue', 'lesson'], options: [3, 4, 6, 8, 10, 12],
     label: 'New sentences per session', help: 'Used by Continue and by Start/Practice on a lesson or stage. Reviews always come first.' },
   { key: 'newWords', group: 'What Continue does', type: 'choice', default: 6, affects: ['continue', 'words'], options: [0, 2, 3, 4, 6, 8, 10, 15],

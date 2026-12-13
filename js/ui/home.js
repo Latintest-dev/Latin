@@ -2,11 +2,14 @@
 // (The plan itself is on the Path screen; the settings that shape a session are on Settings.)
 import { h } from './dom.js';
 import { DAYS } from './format.js';
-import { countKinds, dueItems, MAX_DUE } from '../core/scheduler.js';
+import { countKinds, dueItems, newShare, PILE_UP } from '../core/scheduler.js';
 import { buildQueue } from '../core/modes.js';
 import { queueContext } from '../core/context.js';
 import { currentStage, nextLesson, stageStats } from '../core/path.js';
 import { streak, today } from '../core/activity.js';
+import { nextChapter } from '../core/reading.js';
+import { SAY_MIN } from '../core/modes.js';
+import { latin } from './format.js';
 
 export function renderHome(root, app) {
   const { store, content } = app;
@@ -16,14 +19,15 @@ export function renderHome(root, app) {
   const queue = buildQueue(ctx);
   const kinds = countKinds(queue);
   const started = Object.values(s.items).some((x) => x.intro);
+  const hasWork = started || Object.keys(s.items).some((id) => id.startsWith('write.') || id.startsWith('read.'));
   const dueAll = content.packs.flatMap((p) => dueItems(p.units.flatMap((u) => u.items), s.items, now)).length;
-  const held = dueAll > MAX_DUE;
+  const share = newShare(dueAll, ctx.reviewLimit);
 
   root.append(h('header', { class: 'page-head' }, h('h1', null, 'Today')));
 
   if (app.backend.kind !== 'idb') {
     root.append(h('div', { class: 'banner warn' }, 'Your browser is not letting this app save data, so progress will be lost when you close the page. Try a normal (non-private) window.'));
-  } else if (started && (!s.meta.lastExport || now - s.meta.lastExport > 7 * DAYS)) {
+  } else if (hasWork && (!s.meta.lastExport || now - s.meta.lastExport > 7 * DAYS)) {
     root.append(h('a', { class: 'banner', href: '#/settings' },
       s.meta.lastExport ? 'It has been over a week since your last backup. Export your progress →' : 'Back up your progress: export a file in Settings →'));
   }
@@ -45,8 +49,10 @@ export function renderHome(root, app) {
     : [kinds.review ? `${kinds.review} to review` : null, kinds.fresh ? `${kinds.fresh} new` : null].filter(Boolean).join(' · ');
   const where = ctx.follow === 'path' && kinds.fresh ? `${parts} · stage ${content.stages.indexOf(stage) + 1}: ${stage.title}` : parts;
   root.append(h('button', { class: 'btn primary big', onclick: () => app.startSession({ mode: 'continue' }) }, h('span', null, label), h('small', null, where)));
-  if (held) {
-    root.append(h('p', { class: 'hold' }, `New material is paused while ${dueAll} reviews are due (it resumes at ${MAX_DUE} or fewer). Each Continue works through ${MAX_DUE} of them.`));
+  if (share < 1) {
+    root.append(h('p', { class: 'hold' }, share
+      ? `${dueAll} reviews are waiting, so new material is coming at half speed until ${ctx.reviewLimit} or fewer are left.`
+      : `New material is paused while ${dueAll} reviews are due (it returns at ${ctx.reviewLimit * PILE_UP} or fewer). Each Continue works through ${ctx.reviewLimit} of them.`));
   }
 
   // the next lesson of the plan
@@ -62,10 +68,23 @@ export function renderHome(root, app) {
         h('a', { class: 'btn small', href: '#/path' }, 'See the Path'))));
   }
 
+  const chapter = nextChapter(content, s.items);
+  if (chapter) {
+    root.append(h('a', { class: 'card chapter', href: `#/read/${chapter.chapter.id}` },
+      h('p', { class: 'eyebrow' }, `Read · chapter ${chapter.n + 1} of ${chapter.story.chapters.length}`),
+      h('h3', { class: 'la' }, latin(chapter.chapter.title, s.settings)),
+      h('p', { class: 'meta' }, 'A short story with questions, writing and speaking.')));
+  }
+
+  const metCount = Object.entries(s.items).filter(([id, x]) => x.intro && content.itemsById.get(id) && !content.itemsById.get(id).word).length;
   const knownCount = Object.entries(s.items).filter(([id, x]) => x.intro && x.lvl >= 2 && !content.itemsById.get(id)?.word).length;
   root.append(h('button', {
     class: 'btn big speed', disabled: knownCount < 4, onclick: () => app.startSession({ mode: 'speed' }),
   }, h('span', null, 'Speed round'), h('small', null, knownCount < 4 ? 'Unlocks once you can write four sentences' : 'Ten sentences you know, against the clock')));
+
+  root.append(h('button', {
+    class: 'btn big speed', disabled: metCount < SAY_MIN, onclick: () => app.startSession({ mode: 'say' }),
+  }, h('span', null, 'Speaking round'), h('small', null, metCount < SAY_MIN ? 'Unlocks once you have met four sentences' : 'Say sentences you know aloud, then check yourself')));
 
   root.append(h('div', { class: 'btn-row' },
     h('button', { class: 'btn', disabled: !started, onclick: () => app.startSession({ mode: 'weak' }) }, 'Weak spots'),

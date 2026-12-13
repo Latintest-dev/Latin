@@ -71,6 +71,11 @@ export const PRESENT = {
     done: 'Speed round complete',
     score: (ok, total) => `${ok} of ${total} in time`,
   },
+  say: {
+    eyebrow: (e) => `Say it aloud, ${e.step} of ${e.of}`,
+    done: 'Speaking round complete',
+    score: (ok, total) => `${ok} of ${total} said well`,
+  },
   narrate: {
     eyebrow: (e) => `Your day, step ${e.step} of ${e.of}`,
     done: 'Your day, in Latin',

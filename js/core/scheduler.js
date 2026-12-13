@@ -7,14 +7,28 @@
 //   lvl 1  fill in the blank
 //   lvl 2  write the whole sentence
 // A correct answer climbs one level (the next appearance comes later in the same session).
-// A correct answer at level 2 moves the sentence into spaced review (box 1..6).
-// A wrong answer drops one level and cuts the box.
+// A correct answer at level 2 moves the sentence into spaced review (box 1..10, one day up to a year).
+// A wrong answer drops one level and cuts the box (at least in half, so a lapsed long interval comes back soon).
 
 export const DAY = 86400000;
-export const INTERVAL_DAYS = [0, 1, 2, 4, 8, 16, 32];
+export const INTERVAL_DAYS = [0, 1, 2, 4, 8, 16, 32, 64, 120, 240, 365];
 export const STRONG_BOX = 3;      // box at/above which a sentence counts as "known"
 export const UNLOCK_RATIO = 0.8;  // share of previous unit that must be introduced
-export const MAX_DUE = 10;
+export const REVIEW_LIMIT = 20;   // reviews in one session, unless the setting says otherwise
+export const PILE_UP = 3;         // this many sessions' worth of due reviews stops new material
+
+/**
+ * How much of the usual new material a session gets, given how many reviews are waiting: all of it when they fit in
+ * one session, half while there is a moderate backlog, none only when it has really piled up. (Never stopping new
+ * material for a small backlog matters once there are thousands of items in review.)
+ */
+export function newShare(dueCount, limit = REVIEW_LIMIT) {
+  if (dueCount <= limit) return 1;
+  return dueCount <= limit * PILE_UP ? 0.5 : 0;
+}
+
+/** A per-session count of new things, scaled by newShare (at least one while any is allowed). */
+export const scaleNew = (count, share) => (share && count ? Math.max(1, Math.round(count * share)) : 0);
 
 export function newItemState() {
   return { lvl: 0, box: 0, due: 0, intro: false, seen: 0, ok: 0, bad: 0, last: 0, upd: 0 };
@@ -35,7 +49,7 @@ export function applyResult(st, result, now) {
   } else {
     s.bad = st.bad + 1;
     s.lvl = Math.max(0, st.lvl - 1);
-    s.box = Math.max(0, st.box - 2);
+    s.box = Math.max(0, Math.min(st.box - 2, Math.floor(st.box / 2)));
     s.due = now;
   }
   return s;

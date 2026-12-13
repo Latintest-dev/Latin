@@ -230,6 +230,14 @@ graffito", "tombstone"). **Cite only what you are sure of**: where the exact sou
 with the author or "Pompeii graffito" and nothing more. Lines that use grammar you have not met (for example
 subjunctive wishes such as *sit tibi terra levis*) are taught as whole sayings and the unit intro says so.
 
+## Reading chapters
+
+One file per story in `content/reading/`, listed in `READINGS` (`js/modules/registry.js`). A chapter has `lines`
+(`[Latin, English]`), `questions` (`q`, four `options` with the right one **first**, `line` = the index of the line that
+answers it), `write` (`q`, `en`, `accept`), `compose` (`prompt`, `hint`) and `tell` (`prompt`, `model`). The validator
+requires every Latin word to be a known form **with its long vowels**. Chapter ids are permanent (progress is keyed by
+them). Stay within grammar already taught: there is no passive, subjunctive, participle or pluperfect yet.
+
 ## Removing a sentence
 
 Deleting a shipped sentence orphans anyone's progress on it, so it must be a decision:

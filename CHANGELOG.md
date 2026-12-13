@@ -2,6 +2,22 @@
 
 Newest first. Version numbers live in `js/version.js`.
 
+## 0.10.0
+Foundation for the B2-C1 goal: reading, writing and speaking, and a review schedule that lasts years.
+- **Reviews no longer stall progress.** Intervals now run to a year (1, 2, 4, 8, 16, 32, 64, 120, 240, 365 days); a miss
+  cuts the interval at least in half. New setting *Reviews per session* (default 20). With more waiting, new material
+  comes at half speed; it stops only above three sessions' worth. Saved progress carries over unchanged.
+- **Read** (new tab): *Canis ubi est?*, a story in eight chapters. Each has tap-for-meaning help, Latin questions, one
+  checked written answer, free writing, reading aloud and retelling with optional recording.
+- **Words you tap** while reading come up first as word cards.
+- **Copy for correction**: your free writing as one text to paste into a Claude chat.
+- **Speaking round** on Today: say sentences you know aloud, then check yourself. It does not move review dates.
+- Fix: long vowels added to *vīlla, māne, trāns, adhūc, ēsuriō, quālis* in the dictionary and lessons.
+- Fix: a wrong case after a preposition is now explained as needing the ablative, not the dative.
+- **Fix: updates now install reliably.** The offline worker could fill its new cache with the old files still held by
+  the browser, leaving the app on the previous version. It now always fetches from the server.
+- Fix (tests): a timing race in the browser-test helper.
+
 ## 0.9.0
 - **About 300 more words are full entries** (`content/lexicon/pronouns.json`, `common.json`): hic, ille, is, īdem, ipse,
   quī, sē, suus, alius, comparatives and superlatives (melior, maior, minor, peior, optimus, maximus...), about 60

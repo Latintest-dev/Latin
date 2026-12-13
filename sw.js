@@ -2,7 +2,7 @@
 // writes sw.js. Every file is precached on install, so after the first load the whole app
 // works offline. Changing any file changes the cache name, which installs an updated copy.
 
-const CACHE = 'latin-3af59bda79';
+const CACHE = 'latin-caf80e1ee3';
 const ASSETS = [
   "./",
   "content/core/pack.json",
@@ -51,6 +51,7 @@ const ASSETS = [
   "content/grammar/u7.json",
   "content/grammar/u8.json",
   "content/grammar/u9.json",
+  "content/lexicon.json",
   "content/lexicon/band-1.json",
   "content/lexicon/band-2.json",
   "content/lexicon/band-3.json",
@@ -63,6 +64,7 @@ const ASSETS = [
   "content/lexicon/pronouns.json",
   "content/lexicon/street.json",
   "content/lexicon/supplement.json",
+  "content/reading/canis.json",
   "content/roman/pack.json",
   "content/roman/u1.json",
   "content/roman/u2.json",
@@ -111,6 +113,7 @@ const ASSETS = [
   "js/core/context.js",
   "js/core/modes.js",
   "js/core/path.js",
+  "js/core/reading.js",
   "js/core/scheduler.js",
   "js/core/session.js",
   "js/core/settings.js",
@@ -132,6 +135,8 @@ const ASSETS = [
   "js/ui/parts.js",
   "js/ui/path.js",
   "js/ui/progress.js",
+  "js/ui/read.js",
+  "js/ui/recorder.js",
   "js/ui/routes.js",
   "js/ui/session.js",
   "js/ui/settings.js",
@@ -141,7 +146,10 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // 'reload' goes to the server, past the browser's own HTTP cache. Without it, an update
+  // can fill the new cache with the previous version's files and stay stuck on them.
+  const fresh = ASSETS.map((url) => new Request(url, { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(fresh)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

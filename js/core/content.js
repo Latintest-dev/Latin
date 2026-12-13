@@ -43,7 +43,7 @@ export async function loadLexicon(fetchJson) {
   return out;
 }
 
-export async function loadContent(fetchJson, registry) {
+export async function loadContent(fetchJson, registry, readings = []) {
   const lexicon = await loadLexicon(fetchJson);
   const skills = { ...(await fetchJson('content/skills.json')) };
   const index = buildIndex(lexicon);
@@ -56,9 +56,10 @@ export async function loadContent(fetchJson, registry) {
   const packOf = new Map();
 
   // Everything is fetched in parallel (about a hundred small files), then assembled in registry order.
-  const [metas, curriculum] = await Promise.all([
+  const [metas, curriculum, stories] = await Promise.all([
     Promise.all(registry.map((reg) => fetchJson(reg.path))),
     fetchJson('content/curriculum.json'),
+    Promise.all(readings.map((file) => fetchJson(file))),
   ]);
   const loaded = await Promise.all(registry.map(async (reg, n) => {
     const meta = metas[n];
@@ -114,7 +115,7 @@ export async function loadContent(fetchJson, registry) {
   for (const pack of packs.filter((p) => p.budget === 'words')) {
     for (const unit of pack.units) for (const it of unit.items) wordRank.set(it.word, wordRank.size);
   }
-  return { lexicon, skills, index, packs, itemsById, unitOf, packOf, stages, lesson, wordRank };
+  return { lexicon, skills, index, packs, itemsById, unitOf, packOf, stages, lesson, wordRank, stories };
 }
 
 /**

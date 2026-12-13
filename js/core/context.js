@@ -8,6 +8,7 @@ import { SETTINGS, settingValue } from './settings.js';
 /** The settings that shape a session's queue, by the names `buildQueue` uses. */
 export function queueSettings(settings) {
   return {
+    reviewLimit: settingValue(settings, 'reviewLimit'),
     newTotal: settingValue(settings, 'newTotal'),
     newWords: settingValue(settings, 'newWords'),
     tailWords: settingValue(settings, 'tailWords'),

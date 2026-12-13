@@ -41,15 +41,30 @@ export function align(u, e) {
   return { distance: d[n][m], ops: ops.reverse() };
 }
 
-function diagnoseSub(index, uNorm, eNorm, uShown, eShown) {
+/**
+ * A form is often two cases at once (hortō: dative or ablative). Say which one the sentence needs: the ablative after a
+ * preposition, otherwise name both rather than guess.
+ */
+function neededLabel(index, keys, prev) {
+  const labels = [...new Set(keys.map(featureLabel))];
+  if (labels.length < 2) return labels[0];
+  const afterPreposition = prev && parseWord(index, prev).some((p) => p.pos === 'prep');
+  const abl = keys.find((k) => k.split('.')[0] === 'abl');
+  if (afterPreposition && abl) return featureLabel(abl);
+  return labels.slice(0, 2).join(' or ');
+}
+
+function diagnoseSub(index, uNorm, eNorm, uShown, eShown, prev) {
   const cu = parseWord(index, uNorm);
   const ce = parseWord(index, eNorm);
   let best = null;
+  const ties = [];   // every reading of the needed form that is as close as the best one
   for (const a of cu) {
     for (const b of ce) {
       if (a.lexId !== b.lexId) continue;
       const diff = featureDiff(a.key, b.key);
-      if (!best || diff.length < best.diff.length) best = { a, b, diff };
+      if (!best || diff.length < best.diff.length) { best = { a, b, diff }; ties.length = 0; }
+      if (diff.length === best.diff.length && a === best.a) ties.push(b.key);
     }
   }
   if (best && !best.diff.length && (best.a.enc || '') !== (best.b.enc || '')) {
@@ -79,8 +94,9 @@ function diagnoseSub(index, uNorm, eNorm, uShown, eShown) {
       type: 'form',
       user: uShown,
       expected: eShown,
-      msg: `_${uShown}_ is ${featureLabel(best.a.key)} of _${best.a.lemma}_, but here you need ${featureLabel(best.b.key)}: _${eShown}_.`,
-      tags: best.diff.map((x) => `${x.dim}:${x.from}>${x.to}`),
+      msg: `_${uShown}_ is ${featureLabel(best.a.key)} of _${best.a.lemma}_, but here you need ${neededLabel(index, ties, prev)}: _${eShown}_.`,
+      tags: (prev && ties.some((k) => k.startsWith('abl')) && parseWord(index, prev).some((p) => p.pos === 'prep')
+        ? featureDiff(best.a.key, ties.find((k) => k.startsWith('abl'))) : best.diff).map((x) => `${x.dim}:${x.from}>${x.to}`),
     };
   }
   if (cu.length && ce.length) {
@@ -171,7 +187,7 @@ export function checkText(accepted, input, opts, index) {
   const diag = [];
   for (const op of bestAlign.ops) {
     if (op.t === 'sub') {
-      diag.push(diagnoseSub(index, uTokens[op.ui], eLooseTokens[op.ei], uStrictTokens[op.ui] ?? uTokens[op.ui], eStrictTokens[op.ei]));
+      diag.push(diagnoseSub(index, uTokens[op.ui], eLooseTokens[op.ei], uStrictTokens[op.ui] ?? uTokens[op.ui], eStrictTokens[op.ei], eLooseTokens[op.ei - 1]));
     } else if (op.t === 'ins') {
       diag.push({ type: 'extra', user: uTokens[op.ui], msg: `Extra word: _${uStrictTokens[op.ui] ?? uTokens[op.ui]}_.`, tags: ['extra-word'] });
     } else if (op.t === 'del') {

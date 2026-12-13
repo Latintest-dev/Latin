@@ -74,7 +74,7 @@ export class SessionRunner {
     } else if (entry.learn && entry.lvl < 2 && result !== 'practiceok') {
       follow = makeEntry(entry.itemId, st1.lvl, true, retryKind, this.rng, item);
     }
-    if (follow) {
+    if (follow && !entry.noretry) {
       follow.taught = true; // never show the teach card again for a retry or follow-up
       const at = Math.min(this.pos + 1 + this.gap, this.queue.length);
       this.queue.splice(at, 0, follow);

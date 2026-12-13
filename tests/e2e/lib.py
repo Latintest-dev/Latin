@@ -90,6 +90,7 @@ class Index:
 
 def screen(page):
     """What is on screen: done | unit | teach | e2l | l2e | fill | write."""
+    page.wait_for_selector('.today', state='detached')   # Today has eyebrows too: wait until the session has replaced it
     page.wait_for_selector('.eyebrow')
     if page.query_selector('.card.center .eyebrow'):
         return 'done'

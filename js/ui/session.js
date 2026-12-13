@@ -6,6 +6,7 @@ import { latin, rich } from './format.js';
 import { buildQueue, speedLimitMs } from '../core/modes.js';
 import { priorTurns, sceneOf } from '../core/content.js';
 import { PRESENT } from './modes.js';
+import { recorder } from './recorder.js';
 import { SessionRunner } from '../core/session.js';
 import { checkText } from '../engine/checker.js';
 import { today as todayCount0 } from '../core/activity.js';
@@ -167,8 +168,37 @@ export function renderSession(root, app, params) {
       entry.taught = true;
       return teach(body, entry, item);
     }
-    if (entry.type.startsWith('mc_')) showMc(body, entry, item);
+    if (entry.type === 'say') showSay(body, entry, item);
+    else if (entry.type.startsWith('mc_')) showMc(body, entry, item);
     else showText(body, entry, item);
+  }
+
+  // speaking: say it, then look, then judge yourself (there is no dependable speech recognition for Latin)
+  function showSay(body, entry, item) {
+    const actions = h('div', {});
+    body.append(...[
+      h('p', { class: 'eyebrow' }, PRESENT.say.eyebrow(entry)),
+      ...promptBlock(item),
+      chips(item),
+      recorder(app),
+      actions,
+    ].filter(Boolean));
+    const judge = (ok) => {
+      clear(actions);
+      finish(body, entry, item, { result: ok ? 'correct' : 'wrong', given: '(said aloud)', expected: item.la, diag: [], tags: [] });
+    };
+    const reveal = () => {
+      setKey(null);
+      clear(actions);
+      actions.append(
+        h('div', { class: 'answer la' }, latin(item.la, st())),
+        h('p', { class: 'note' }, 'Is that what you said?'),
+        h('div', { class: 'btn-row' },
+          h('button', { class: 'btn primary', onclick: () => judge(true) }, 'I said it'),
+          h('button', { class: 'btn', onclick: () => judge(false) }, 'Not quite')));
+    };
+    actions.append(h('button', { class: 'btn primary', onclick: reveal }, 'Show the Latin'));
+    onEnter(reveal);
   }
 
   function teach(body, entry, item) {
@@ -314,7 +344,7 @@ export function renderSession(root, app, params) {
     if (out.result === 'correct') {
       panel.append(h('div', { class: 'answer la' }, latin(item.la, s)), h('div', { class: 'gloss' }, item.en));
     } else {
-      if (out.kind !== 'macron' && entry.type !== 'fill' && !entry.type.startsWith('mc_')) {
+      if (out.kind !== 'macron' && entry.type !== 'fill' && entry.type !== 'say' && !entry.type.startsWith('mc_')) {
         panel.append(h('p', { class: 'yours' }, 'You wrote: ', h('i', { class: 'la' }, out.given)));
       }
       panel.append(h('p', { class: 'label' }, out.result === 'close' ? 'Accepted answer:' : 'Correct answer:'),

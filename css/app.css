@@ -202,7 +202,7 @@ details summary { cursor: pointer; color: var(--muted); font-size: 15px; margin-
   background: var(--card); border-top: 1px solid var(--line);
 }
 #nav a {
-  flex: 1; max-width: 200px; text-align: center; text-decoration: none;
+  flex: 1; min-width: 0; max-width: 200px; text-align: center; text-decoration: none;
   padding: 10px 0; border-radius: 10px; font-weight: 600; font-size: 15px; color: var(--muted);
 }
 #nav a.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
@@ -286,3 +286,25 @@ table.forms td.en { color: var(--muted); }
 .tabs .pill { flex: 1; text-align: center; padding: 8px 10px; }
 .words-body .card { margin-bottom: 12px; }
 .skill-top .btn.small { min-height: 30px; padding: 2px 10px; }
+
+/* v0.10: reading, writing and speaking */
+a.chapter { display: block; text-decoration: none; }
+a.chapter.here { border-color: var(--accent); }
+.story .line { padding: 2px 0; }
+.line-la { font: 22px/1.75 var(--serif); margin: 0; }
+.w { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px dotted var(--line); padding: 0; margin: 0; cursor: pointer; }
+.w.picked { background: var(--warn-bg); }
+.en-btn { font: 600 11px var(--sans); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 6px; margin-left: 8px; padding: 3px 7px; vertical-align: middle; cursor: pointer; }
+.line-en { font: 15px/1.4 var(--sans); color: var(--muted); margin: 0 0 6px; }
+.gloss-pop { background: var(--warn-bg); border-radius: 10px; padding: 8px 12px; margin: 4px 0 8px; font: 15px/1.4 var(--sans); }
+.gloss-pop p { margin: 2px 0; }
+.gloss-pop strong { font-size: 18px; }
+.gloss-pop small { color: var(--muted); }
+.chapter-body .wide { width: 100%; margin-top: 4px; }
+.question .note:empty { display: none; }
+textarea.compose { font-size: 19px; line-height: 1.5; resize: vertical; margin-bottom: 10px; }
+.chapter-body .card > .btn, .chapter-body .card > .feedback { margin-top: 10px; }
+.recorder { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px; }
+.recorder audio { max-width: 100%; }
+.recorder .note { flex-basis: 100%; margin: 0; }
+@media (max-width: 420px) { #nav { gap: 0; padding-left: 4px; padding-right: 4px; } #nav a { font-size: 13px; } }

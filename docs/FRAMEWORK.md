@@ -39,6 +39,7 @@ This is the contract that keeps the app usable as it grows. Every kind of growth
 | A screen                        | a render function + one row in `js/ui/routes.js` (max 6 tabs: fold new things into a screen)    | framework test |
 | A practice mode                 | a builder + one line in `MODES` (`core/modes.js`) + a presenter in `js/ui/modes.js`             | framework test |
 | A kind of exercise item         | one row in `ITEM_KINDS` (`engine/items.js`) with all its wording                                | framework test |
+| A story or more chapters        | a file in `content/reading/` + one line in `READINGS` (`js/modules/registry.js`)              | validator, framework test |
 | A skill                         | `content/skills.json` (or the track's own `skillsFile`); forms skills in `engine/forms.js`      | validator, framework test |
 | A stage (a chapter of the plan) | `content/curriculum.json`. Order must respect each track's own order and its gates.             | validator |
 
@@ -68,8 +69,8 @@ point (add one, and a row here), or the change belongs somewhere else.
 
 ## How Continue decides (so it never feels random)
 
-1. Reviews that are due (most overdue first, at most 10).
-2. If more than 10 reviews are due: stop there (nothing new until you catch up).
+1. Reviews that are due (most overdue first, at most *Reviews per session*).
+2. New material is scaled by `newShare` (`core/scheduler.js`): all of it, half with a backlog, none with a pile-up.
 3. New sentences, *New sentences per session*, from the stage you are on (**Follow the Path**), or turn by turn
    between tracks (**Mix all tracks**).
 4. Word cards: words in those sentences (and in sentences you have met) first, *New words from your lessons*, then

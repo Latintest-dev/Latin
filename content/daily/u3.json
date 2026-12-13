@@ -2,14 +2,14 @@
   {
     "id": "daily.3.01", "review": "unreviewed",
     "en": "In the morning I get up.",
-    "chunks": ["Mane", "surgō"],
-    "fill": "Mane",
+    "chunks": ["Māne", "surgō"],
+    "fill": "Māne",
     "skills": ["time.when", "verb.1sg.pres", "vocab.actions"],
-    "tag": "mane = in the morning",
-    "explain": "_mane_ is an adverb: 'in the morning'. _surgō_ = 'I get up, I rise'.",
+    "tag": "māne = in the morning",
+    "explain": "_māne_ is an adverb: 'in the morning'. _surgō_ = 'I get up, I rise'.",
     "distractors": [
-      ["Mane surgis.", "_surgis_ is the 'you' form: 'In the morning you get up'."],
-      ["Mane dormiō.", "_dormiō_ = I sleep: 'In the morning I sleep'."],
+      ["Māne surgis.", "_surgis_ is the 'you' form: 'In the morning you get up'."],
+      ["Māne dormiō.", "_dormiō_ = I sleep: 'In the morning I sleep'."],
       ["Nocte surgō.", "_nocte_ = at night: 'At night I get up'."]
     ]
   },
@@ -79,7 +79,7 @@
     "explain": "_hodiē_ means 'today'.",
     "distractors": [
       ["Hodiē labōrās.", "-ās is the 'you' ending: 'Today you work'."],
-      ["Mane labōrō.", "_mane_ = in the morning: 'In the morning I work'."],
+      ["Māne labōrō.", "_māne_ = in the morning: 'In the morning I work'."],
       ["Hodiē dormiō.", "_dormiō_ = I sleep: 'Today I sleep'."]
     ]
   },
@@ -93,7 +93,7 @@
     "explain": "_nocte_ is the ablative of _nox_ ('night'). The ablative can say when something happens: 'at night'.",
     "distractors": [
       ["Nox dormiō.", "_nox_ is the nominative: it would make 'night' the subject. To say 'at night' use _nocte_."],
-      ["Mane dormiō.", "_mane_ = in the morning: 'In the morning I sleep'."],
+      ["Māne dormiō.", "_māne_ = in the morning: 'In the morning I sleep'."],
       ["Nocte dormīs.", "-īs is the 'you' ending: 'At night you sleep'."]
     ]
   },

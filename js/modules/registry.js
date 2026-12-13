@@ -4,6 +4,9 @@
 // Each pack is independent: its own units, its own unlock order. They share the lexicon
 // (content/lexicon/*.json) and the skill list (content/skills.json).
 
+// Graded reading: one file per story (chapters with questions, a writing task and a speaking task). See docs/CONTENT.md.
+export const READINGS = ['content/reading/canis.json'];
+
 export const PACKS = [
   { id: 'core', path: 'content/core/pack.json' },
   { id: 'daily', path: 'content/daily/pack.json' },

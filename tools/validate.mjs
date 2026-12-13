@@ -7,8 +7,9 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { loadContent } from '../js/core/content.js';
-import { PACKS } from '../js/modules/registry.js';
-import { normLoose, tokensLoose, isKnownWord } from '../js/engine/latin.js';
+import { PACKS, READINGS } from '../js/modules/registry.js';
+import { splitLine } from '../js/core/reading.js';
+import { normLoose, normStrict, tokensLoose, isKnownWord, parseWord } from '../js/engine/latin.js';
 import { blankSentence, promptKey } from '../js/engine/items.js';
 import { MODES } from '../js/core/modes.js';
 
@@ -16,7 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export async function loadFromDisk() {
   const fetchJson = async (p) => JSON.parse(await readFile(path.join(ROOT, p), 'utf8'));
-  return loadContent(fetchJson, PACKS);
+  return loadContent(fetchJson, PACKS, READINGS);
 }
 
 export async function validateContent() {
@@ -157,7 +158,54 @@ export function validateLoaded(content) {
     }
   }
 
+  checkStories(content, err);
+
   return { errors, warnings };
+}
+
+/**
+ * Reading chapters: every Latin word is a known form written with its long vowels, each question has distinct options
+ * (the first is the right one) and points at the line that answers it, and every chapter has all of its tasks.
+ */
+function checkStories(content, err) {
+  const seen = new Set();
+  for (const story of content.stories || []) {
+    if (!story.id || !story.title || !story.chapters?.length) err(story.id || 'story', 'a story needs id, title and chapters');
+    for (const ch of story.chapters || []) {
+      const id = ch.id;
+      if (seen.has(id)) err(id, 'chapter id used twice');
+      seen.add(id);
+      if (!id?.startsWith(`${story.id}.`)) err(id, `chapter id should start with ${story.id}.`);
+      const latinText = (label, text) => {
+        for (const { t, word } of splitLine(text || '')) {
+          if (!word) continue;
+          const parses = parseWord(content.index, t);
+          if (!parses.length) err(id, `${label}: unknown word "${t}"`);
+          else if (!parses.some((p) => normStrict(p.form) === normStrict(p.enc ? t.slice(0, -2) : t))) {
+            err(id, `${label}: long vowels of "${t}" do not match the dictionary (${parses[0].form})`);
+          }
+        }
+      };
+      if (!ch.title || !ch.titleEn) err(id, 'needs title and titleEn');
+      latinText('title', ch.title);
+      if (!ch.lines?.length) err(id, 'no lines');
+      for (const [la, en] of ch.lines || []) { if (!la || !en) err(id, 'each line needs Latin and English'); latinText('line', la); }
+      if (!(ch.questions?.length >= 3)) err(id, 'needs at least 3 questions');
+      for (const q of ch.questions || []) {
+        latinText('question', q.q);
+        if (q.options?.length !== 4) err(id, `"${q.q}" needs 4 options`);
+        if (new Set((q.options || []).map(normLoose)).size !== q.options?.length) err(id, `"${q.q}" repeats an option`);
+        for (const o of q.options || []) latinText('option', o);
+        if (!ch.lines?.[q.line]) err(id, `"${q.q}" points at a line that does not exist`);
+      }
+      if (!ch.write?.q || !ch.write.accept?.length) err(id, 'needs write.q and write.accept');
+      latinText('write question', ch.write?.q);
+      for (const a of ch.write?.accept || []) latinText('write answer', a);
+      if (!ch.compose?.prompt || !ch.compose.hint) err(id, 'needs compose.prompt and compose.hint');
+      if (!ch.tell?.prompt || !ch.tell.model) err(id, 'needs tell.prompt and tell.model');
+      latinText('model retelling', ch.tell?.model);
+    }
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

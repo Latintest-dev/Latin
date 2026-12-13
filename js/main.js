@@ -3,7 +3,7 @@
 import { openBackend } from './core/storage.js';
 import { createStore } from './core/store.js';
 import { loadContent, browserFetchJson } from './core/content.js';
-import { PACKS } from './modules/registry.js';
+import { PACKS, READINGS } from './modules/registry.js';
 import { h, clear } from './ui/dom.js';
 import { renderSession } from './ui/session.js';
 import { ROUTES } from './ui/routes.js';
@@ -31,7 +31,7 @@ function render() {
   for (const fn of cleanups) fn();
   cleanups = [];
   clear(root);
-  const route = location.hash.replace(/^#\/?/, '');
+  const [route, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
   const inSession = route === 'session';
   document.body.classList.toggle('in-session', inSession);
   nav.querySelectorAll('a').forEach((a) => {
@@ -45,7 +45,7 @@ function render() {
       pendingSession = null;
       renderSession(root, app, params);
     } else {
-      (routes[route] || routes[''])(root, app);
+      (routes[route] || routes[''])(root, app, rest.join('/'));
     }
   } catch (err) {
     console.error(err);
@@ -55,7 +55,7 @@ function render() {
 
 async function boot() {
   try {
-    const [content, backend] = await Promise.all([loadContent(browserFetchJson, PACKS), openBackend()]);
+    const [content, backend] = await Promise.all([loadContent(browserFetchJson, PACKS, READINGS), openBackend()]);
     app.content = content;
     app.backend = backend;
     app.store = await createStore(backend);

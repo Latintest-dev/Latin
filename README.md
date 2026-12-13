@@ -1,4 +1,4 @@
-# Latin: sentence-drill app (v0.8)
+# Latin: sentence-drill and reading app (v0.10)
 
 A small, offline-capable web app for learning Latin by drilling whole sentences, aimed at reading, writing,
 thinking in and speaking Latin the way a Roman would. It runs in any modern browser on a phone or computer,
@@ -22,7 +22,7 @@ Everything is a whole sentence. Each sentence climbs a ladder: **multiple choice
 Latin to English), then **fill in the blank**, then **write the whole sentence**. A mistake drops it a level
 and brings it back. Typed answers accept every listed word order, with or without macrons, and wrong words are
 diagnosed ("*est* is 3rd person singular, but you need 3rd person plural: *sunt*"); every mistake is logged.
-Review is spaced (1, 2, 4, 8, 16, 32 days) with per-skill strength, "practice weak spots" and "practice my mistakes".
+Review is spaced (1 day up to a year) with per-skill strength, "practice weak spots" and "practice my mistakes".
 
 ### Nine tracks
 
@@ -56,6 +56,8 @@ Review is spaced (1, 2, 4, 8, 16, 32 days) with per-skill strength, "practice we
   This, that, who, Himself, better, by means, The Roman world). You are here is open; each stage lists its lessons from every track in the order to study them.
   A locked lesson says exactly what to do ("Meet 3 more sentences in "X" (Core grammar) to unlock this") with a
   **Go there** button.
+- **Read**: a story in chapters. Read it (tap any word), answer questions in Latin, write, then read aloud and retell.
+  *Copy for correction* gathers your free writing to paste into a chat.
 - **Words**: *Meanings* (word cards: your lesson words first, then the frequency list, plus a quick quiz),
   *Forms* (practice the genitive plural, the 3rd person plural and so on for words you have met, then use the same words
   in sentences), and *Look up* (every verb in four tenses and six persons with English, nouns by case).
@@ -64,7 +66,8 @@ Review is spaced (1, 2, 4, 8, 16, 32 days) with per-skill strength, "practice we
 
 ### What Continue does
 
-1. Reviews that are due (at most 10; with more than 10 due, nothing new is added until you catch up).
+1. Reviews that are due (at most *Reviews per session*, default 20). With more than that waiting, new material comes
+   at half speed; with more than three times that, it pauses.
 2. New sentences (default 6) from the **stage you are on**, so you follow the Path. (Setting: *Mix all tracks* takes turns
    between tracks instead.)
 3. New words (default 6) taken from the sentences you are learning and have met, then a couple (default 2) of the most
@@ -73,6 +76,7 @@ Review is spaced (1, 2, 4, 8, 16, 32 days) with per-skill strength, "practice we
 ### Other ways to practice
 
 - **Study this stage / Start / Practice** on the Path (settings for new sentences apply).
+- **Speaking round**: say sentences you know aloud and judge yourself. Never moves your review dates.
 - **Speed round**: ten sentences you can already write, typed against a countdown. Never moves your review dates.
 - **Replay buttons** appear on a unit once you have met 80% of it. They never change your review schedule
   (a wrong answer still counts as a mistake): **Narrate it**, **Run the drill**, **Play it**.

@@ -106,15 +106,16 @@ test('due items come back after their interval; backlog holds back new material'
   assert.equal(q[0].kind, 'review');
   assert.equal(q[0].lvl, 2);
   assert.equal(q[0].type, 'write');
-  // 12 due items -> only 10 reviews and no new material
-  const store2 = await mkStore();
-  content.packs[0].units[0].items.concat(content.packs[0].units[1].items.slice(0, 1)).forEach((it) => {
-    store2.putItem(it.id, { ...newItemState(), intro: true, lvl: 2, box: 1, due: clock - 1000 });
-  });
-  q = buildQueue({ content, itemStates: store2.state.items, skills: {}, mistakes: [], now: clock, mode: 'continue', newTotal: 4 });
-  const kinds = countKinds(q);
-  assert.equal(kinds.review, 10);
-  assert.equal(kinds.fresh, 0);
+  // a small backlog (over one session) halves new material; a pile-up (over three sessions) stops it
+  const items = content.packs[0].units.flatMap((u) => u.items);
+  const withDue = async (n) => {
+    const st = await mkStore();
+    items.slice(0, n).forEach((it) => st.putItem(it.id, { ...newItemState(), intro: true, lvl: 2, box: 1, due: clock - 1000 }));
+    return countKinds(buildQueue({ content, itemStates: st.state.items, skills: {}, mistakes: [], now: clock, mode: 'continue', reviewLimit: 10, newTotal: 4, newWords: 0, tailWords: 0 }));
+  };
+  assert.deepEqual([(await withDue(10)).review, (await withDue(10)).fresh], [10, 4]);
+  assert.deepEqual([(await withDue(12)).review, (await withDue(12)).fresh], [10, 2]);
+  assert.deepEqual([(await withDue(31)).review, (await withDue(31)).fresh], [10, 0]);
 });
 
 test('units unlock after 80% of the previous unit is introduced', async () => {

@@ -54,7 +54,11 @@ Look at `CHANGELOG.md` (what exists), `docs/FRAMEWORK.md` (how to extend), `docs
 4. Advanced grammar (v0.9 did demonstratives, relatives, reflexives, comparison, ablative uses): the subjunctive,
    participles, ablative absolute, indirect statement, indefinites (*quis, quisque, quīdam*). Each = a unit file + a
    `pack.json` line + a `curriculum.json` stage row.
-5. Reading: short graded passages as a new item kind (one row in `ITEM_KINDS`).
+5. Reading (started in 0.10, `content/reading/`): more stories, rising in difficulty; later public-domain originals.
+
+The agreed direction (Dec 2026) is B2-C1 with reading as the measured skill **and speaking and writing mattering too**.
+Next: the game layer (ranks earned by unseen-text checkpoints, map, rest days), then grammar toward B1. The plan is in
+the claude.ai project doc `claude/latin-app-roadmap-b2-c1.md`.
 
 ## Honest limits
 

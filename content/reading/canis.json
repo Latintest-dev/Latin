@@ -1,0 +1,967 @@
+{
+ "id": "canis",
+ "title": "Canis ubi est?",
+ "blurb": "A story in eight chapters: a lost dog, a long night, and the way home. Each chapter adds a little grammar.",
+ "chapters": [
+  {
+   "id": "canis.1",
+   "title": "Familia Titī",
+   "titleEn": "Titus's family",
+   "review": "unreviewed",
+   "lines": [
+    [
+     "Titus in vīllā habitat.",
+     "Titus lives in a country house."
+    ],
+    [
+     "Vīlla Titī magna et pulchra est.",
+     "Titus's house is big and beautiful."
+    ],
+    [
+     "Cornēlia uxor Titī est.",
+     "Cornelia is Titus's wife."
+    ],
+    [
+     "Titus et Cornēlia fīlium et fīliam habent.",
+     "Titus and Cornelia have a son and a daughter."
+    ],
+    [
+     "Fīlius Mārcus est, fīlia Iūlia.",
+     "The son is Marcus, the daughter Julia."
+    ],
+    [
+     "Mārcus decem annōs nātus est, Iūlia octō annōs nāta est.",
+     "Marcus is ten years old, Julia is eight."
+    ],
+    [
+     "In vīllā est hortus.",
+     "In the house there is a garden."
+    ],
+    [
+     "In hortō canis dormit.",
+     "A dog is sleeping in the garden."
+    ],
+    [
+     "Canis magnus nōn est, sed fortis est.",
+     "The dog is not big, but he is brave."
+    ],
+    [
+     "Mārcus et Iūlia canem amant, et canis Mārcum et Iūliam amat.",
+     "Marcus and Julia love the dog, and the dog loves Marcus and Julia."
+    ]
+   ],
+   "questions": [
+    {
+     "q": "Ubi habitat Titus?",
+     "options": [
+      "In vīllā.",
+      "In forō.",
+      "In silvā.",
+      "In scholā."
+     ],
+     "line": 0
+    },
+    {
+     "q": "Quis est uxor Titī?",
+     "options": [
+      "Cornēlia.",
+      "Iūlia.",
+      "Līvia.",
+      "Claudia."
+     ],
+     "line": 2
+    },
+    {
+     "q": "Quot annōs nāta est Iūlia?",
+     "options": [
+      "Octō.",
+      "Decem.",
+      "Sex.",
+      "Duodecim."
+     ],
+     "line": 5
+    },
+    {
+     "q": "Ubi dormit canis?",
+     "options": [
+      "In hortō.",
+      "In vīllā.",
+      "In viā.",
+      "In forō."
+     ],
+     "line": 7
+    },
+    {
+     "q": "Estne canis magnus?",
+     "options": [
+      "Nōn, sed fortis est.",
+      "Ita, magnus est.",
+      "Ita, sed fortis nōn est.",
+      "Nōn, nec fortis est."
+     ],
+     "line": 8
+    }
+   ],
+   "write": {
+    "q": "Quis in hortō dormit?",
+    "en": "Answer in Latin.",
+    "accept": [
+     "Canis in hortō dormit.",
+     "In hortō canis dormit.",
+     "Canis dormit.",
+     "Canis."
+    ]
+   },
+   "compose": {
+    "prompt": "Write three sentences about your family or your home.",
+    "hint": "Habitō in… / Mihi est… / … habeō."
+   },
+   "tell": {
+    "prompt": "Without looking, say who lives in the house and what each one is like.",
+    "model": "Titus in vīllā habitat. Uxor Titī Cornēlia est. Fīlium et fīliam habent. Canis in hortō dormit."
+   }
+  },
+  {
+   "id": "canis.2",
+   "title": "Māne",
+   "titleEn": "Morning",
+   "review": "unreviewed",
+   "lines": [
+    [
+     "Māne est, et sōl surgit.",
+     "It is morning, and the sun is rising."
+    ],
+    [
+     "Iūlia ē lectō surgit, sed Mārcus adhūc dormit.",
+     "Julia gets out of bed, but Marcus is still asleep."
+    ],
+    [
+     "“Mārce, surge!” clāmat māter.",
+     "“Marcus, get up!” his mother shouts."
+    ],
+    [
+     "Mārcus surgere nōn vult.",
+     "Marcus does not want to get up."
+    ],
+    [
+     "“Fessus sum,” Mārcus respondet.",
+     "“I am tired,” Marcus answers."
+    ],
+    [
+     "Tandem surgit et sē lavat.",
+     "At last he gets up and washes."
+    ],
+    [
+     "Deinde tunicam induit.",
+     "Then he puts on his tunic."
+    ],
+    [
+     "Māter pānem et cāseum parat.",
+     "Mother gets bread and cheese ready."
+    ],
+    [
+     "Pater aquam bibit, Mārcus et Iūlia pānem edunt.",
+     "Father drinks water, Marcus and Julia eat bread."
+    ],
+    [
+     "Iūlia canī quoque cibum dare vult.",
+     "Julia wants to give the dog food too."
+    ],
+    [
+     "Sed ubi est canis? In hortō nōn est!",
+     "But where is the dog? He is not in the garden!"
+    ]
+   ],
+   "questions": [
+    {
+     "q": "Quis surgere nōn vult?",
+     "options": [
+      "Mārcus.",
+      "Iūlia.",
+      "Titus.",
+      "Cornēlia."
+     ],
+     "line": 3
+    },
+    {
+     "q": "Cūr Mārcus surgere nōn vult?",
+     "options": [
+      "Quia fessus est.",
+      "Quia laetus est.",
+      "Quia ēsurit.",
+      "Quia in hortō est."
+     ],
+     "line": 4
+    },
+    {
+     "q": "Quid māter parat?",
+     "options": [
+      "Pānem et cāseum.",
+      "Pānem et vīnum.",
+      "Aquam et cāseum.",
+      "Tunicam."
+     ],
+     "line": 7
+    },
+    {
+     "q": "Quid bibit pater?",
+     "options": [
+      "Aquam.",
+      "Vīnum.",
+      "Cāseum.",
+      "Pānem."
+     ],
+     "line": 8
+    },
+    {
+     "q": "Cui Iūlia cibum dare vult?",
+     "options": [
+      "Canī.",
+      "Mārcō.",
+      "Mātrī.",
+      "Patrī."
+     ],
+     "line": 9
+    }
+   ],
+   "write": {
+    "q": "Quid Mārcus induit?",
+    "en": "Answer in Latin.",
+    "accept": [
+     "Mārcus tunicam induit.",
+     "Tunicam induit.",
+     "Tunicam Mārcus induit.",
+     "Tunicam."
+    ]
+   },
+   "compose": {
+    "prompt": "Write four sentences about your own morning.",
+    "hint": "Māne surgō. Deinde… Tandem…"
+   },
+   "tell": {
+    "prompt": "Tell your morning aloud, from getting up to leaving the house.",
+    "model": "Māne surgō et mē lavō. Deinde tunicam induō. Pānem edō et aquam bibō."
+   }
+  },
+  {
+   "id": "canis.3",
+   "title": "Ubi est canis?",
+   "titleEn": "Where is the dog?",
+   "review": "unreviewed",
+   "lines": [
+    [
+     "Iūlia canem vocat, sed canis nōn venit.",
+     "Julia calls the dog, but the dog does not come."
+    ],
+    [
+     "Canem in hortō quaerit, in ātriō quaerit, in culīnā quaerit.",
+     "She looks for him in the garden, in the hall, in the kitchen."
+    ],
+    [
+     "Canem nōn videt.",
+     "She does not see the dog."
+    ],
+    [
+     "“Māter, canis nōn adest!” clāmat Iūlia.",
+     "“Mother, the dog is not here!” Julia shouts."
+    ],
+    [
+     "Iūlia lacrimat, quia canem amat.",
+     "Julia cries, because she loves the dog."
+    ],
+    [
+     "Mārcus sorōrem videt. Nōn rīdet.",
+     "Marcus sees his sister. He does not laugh."
+    ],
+    [
+     "Mārcus dīcit: “Nōlī lacrimāre! Ego tēcum canem quaeram.”",
+     "Marcus says: “Don't cry! I will look for the dog with you.”"
+    ],
+    [
+     "Tum puer portam videt.",
+     "Then the boy sees the door."
+    ],
+    [
+     "Herī ipse portam aperuit.",
+     "Yesterday he opened the door himself."
+    ],
+    [
+     "Nunc tacet et timet.",
+     "Now he is silent and afraid."
+    ]
+   ],
+   "questions": [
+    {
+     "q": "Ubi Iūlia canem quaerit?",
+     "options": [
+      "In hortō, in ātriō, in culīnā.",
+      "In forō et in scholā.",
+      "In silvā et in agrō.",
+      "In lectō et in thermīs."
+     ],
+     "line": 1
+    },
+    {
+     "q": "Cūr Iūlia lacrimat?",
+     "options": [
+      "Quia canem amat.",
+      "Quia fessa est.",
+      "Quia Mārcus rīdet.",
+      "Quia ēsurit."
+     ],
+     "line": 4
+    },
+    {
+     "q": "Quis cum Iūliā canem quaeret?",
+     "options": [
+      "Mārcus.",
+      "Māter.",
+      "Pater.",
+      "Cornēlia."
+     ],
+     "line": 6
+    },
+    {
+     "q": "Quis portam aperuit?",
+     "options": [
+      "Mārcus.",
+      "Iūlia.",
+      "Titus.",
+      "Canis."
+     ],
+     "line": 8
+    },
+    {
+     "q": "Quid nunc facit Mārcus?",
+     "options": [
+      "Tacet et timet.",
+      "Rīdet et cantat.",
+      "Dormit.",
+      "Lacrimat et clāmat."
+     ],
+     "line": 9
+    }
+   ],
+   "write": {
+    "q": "Quem Iūlia vocat?",
+    "en": "Answer in Latin.",
+    "accept": [
+     "Iūlia canem vocat.",
+     "Canem vocat.",
+     "Canem Iūlia vocat.",
+     "Canem."
+    ]
+   },
+   "compose": {
+    "prompt": "Something of yours is missing. Write where you look for it.",
+    "hint": "Librum quaerō. In … quaerō. Nōn adest!"
+   },
+   "tell": {
+    "prompt": "Call for the dog, then tell Julia not to cry and offer to help.",
+    "model": "Ubi es, canis? Venī! Nōlī lacrimāre, Iūlia. Ego tēcum quaeram."
+   }
+  },
+  {
+   "id": "canis.4",
+   "title": "In forō",
+   "titleEn": "In the forum",
+   "review": "unreviewed",
+   "lines": [
+    [
+     "Mārcus et Iūlia ad forum ambulant.",
+     "Marcus and Julia walk to the forum."
+    ],
+    [
+     "In forō multī hominēs sunt.",
+     "There are many people in the forum."
+    ],
+    [
+     "Mercātōrēs pānem, vīnum, piscēs vendunt.",
+     "Merchants are selling bread, wine and fish."
+    ],
+    [
+     "Iūlia mercātōrem rogat: “Vīdistīne canem parvum?”",
+     "Julia asks a merchant: “Have you seen a small dog?”"
+    ],
+    [
+     "Mercātor rīdet: “Multōs canēs hīc videō. Estne canis niger?”",
+     "The merchant laughs: “I see many dogs here. Is the dog black?”"
+    ],
+    [
+     "“Niger est,” Mārcus respondet, “et parvus, sed fortis.”",
+     "“He is black,” Marcus answers, “and small, but brave.”"
+    ],
+    [
+     "Mercātor cōgitat.",
+     "The merchant thinks."
+    ],
+    [
+     "“Hodiē māne canis niger carnem meam cēpit et ad flūmen cucurrit!”",
+     "“This morning a black dog took my meat and ran to the river!”"
+    ],
+    [
+     "Iam Iūlia nōn lacrimat: canis vīvit!",
+     "Now Julia is no longer crying: the dog is alive!"
+    ],
+    [
+     "Mārcus mercātōrī grātiās agit.",
+     "Marcus thanks the merchant."
+    ],
+    [
+     "Tum puer et puella ad flūmen currunt.",
+     "Then the boy and the girl run to the river."
+    ]
+   ],
+   "questions": [
+    {
+     "q": "Quid mercātōrēs vendunt?",
+     "options": [
+      "Pānem, vīnum, piscēs.",
+      "Canēs et equōs.",
+      "Tunicās et togās.",
+      "Librōs et tabulās."
+     ],
+     "line": 2
+    },
+    {
+     "q": "Quālis est canis?",
+     "options": [
+      "Parvus et niger, sed fortis.",
+      "Magnus et niger.",
+      "Parvus et trīstis.",
+      "Magnus, sed nōn fortis."
+     ],
+     "line": 5
+    },
+    {
+     "q": "Quid canis cēpit?",
+     "options": [
+      "Carnem.",
+      "Pānem.",
+      "Piscem.",
+      "Vīnum."
+     ],
+     "line": 7
+    },
+    {
+     "q": "Quō canis cucurrit?",
+     "options": [
+      "Ad flūmen.",
+      "Ad forum.",
+      "Ad vīllam.",
+      "Ad templum."
+     ],
+     "line": 7
+    },
+    {
+     "q": "Cūr Iūlia iam nōn lacrimat?",
+     "options": [
+      "Quia canis vīvit.",
+      "Quia mercātor rīdet.",
+      "Quia pānem edit.",
+      "Quia domī est."
+     ],
+     "line": 8
+    }
+   ],
+   "write": {
+    "q": "Quō puer et puella currunt?",
+    "en": "Answer in Latin.",
+    "accept": [
+     "Puer et puella ad flūmen currunt.",
+     "Ad flūmen currunt.",
+     "Ad flūmen."
+    ]
+   },
+   "compose": {
+    "prompt": "You are at the market. Write what you see, and ask a merchant one question.",
+    "hint": "In forō videō… Vendisne…?"
+   },
+   "tell": {
+    "prompt": "Play both parts: ask the merchant about the dog and give his answer.",
+    "model": "Vīdistīne canem parvum? Canis niger carnem meam cēpit et ad flūmen cucurrit."
+   }
+  },
+  {
+   "id": "canis.5",
+   "title": "Ad flūmen",
+   "titleEn": "To the river",
+   "review": "unreviewed",
+   "lines": [
+    [
+     "Flūmen longum et altum est.",
+     "The river is long and deep."
+    ],
+    [
+     "Trāns flūmen silva magna est.",
+     "Across the river there is a large forest."
+    ],
+    [
+     "Puerī canem vocant, sed nihil audiunt.",
+     "The children call the dog, but hear nothing."
+    ],
+    [
+     "Tum Iūlia carnem in viā videt.",
+     "Then Julia sees meat on the path."
+    ],
+    [
+     "“Canis hīc fuit!” clāmat.",
+     "“The dog was here!” she shouts."
+    ],
+    [
+     "“Iam trāns flūmen est,” Mārcus dīcit, “sed quōmodō ad silvam ībimus?”",
+     "“He is across the river now,” says Marcus, “but how will we get to the forest?”"
+    ],
+    [
+     "Prope flūmen nauta sedet.",
+     "A sailor is sitting near the river."
+    ],
+    [
+     "Nauta dīcit: “Ego vōs trāns flūmen portābō, sed quid mihi dabitis?”",
+     "The sailor says: “I will carry you across the river, but what will you give me?”"
+    ],
+    [
+     "Iūlia nautae pānem dat.",
+     "Julia gives the sailor bread."
+    ],
+    [
+     "Nauta rīdet et puerōs trāns flūmen portat.",
+     "The sailor laughs and carries the children across the river."
+    ],
+    [
+     "Iam nox venit.",
+     "Night is already coming."
+    ]
+   ],
+   "questions": [
+    {
+     "q": "Quid est trāns flūmen?",
+     "options": [
+      "Silva.",
+      "Forum.",
+      "Vīlla.",
+      "Templum."
+     ],
+     "line": 1
+    },
+    {
+     "q": "Quid Iūlia in viā videt?",
+     "options": [
+      "Carnem.",
+      "Canem.",
+      "Pānem.",
+      "Lupum."
+     ],
+     "line": 3
+    },
+    {
+     "q": "Quis puerōs trāns flūmen portat?",
+     "options": [
+      "Nauta.",
+      "Mercātor.",
+      "Agricola.",
+      "Pater."
+     ],
+     "line": 9
+    },
+    {
+     "q": "Quid Iūlia nautae dat?",
+     "options": [
+      "Pānem.",
+      "Carnem.",
+      "Pecūniam.",
+      "Aquam."
+     ],
+     "line": 8
+    },
+    {
+     "q": "Quandō puerī ad silvam eunt?",
+     "options": [
+      "Cum nox venit.",
+      "Māne.",
+      "Merīdiē.",
+      "Crās."
+     ],
+     "line": 10
+    }
+   ],
+   "write": {
+    "q": "Cui Iūlia pānem dat?",
+    "en": "Answer in Latin.",
+    "accept": [
+     "Iūlia nautae pānem dat.",
+     "Nautae pānem dat.",
+     "Iūlia pānem nautae dat.",
+     "Nautae."
+    ]
+   },
+   "compose": {
+    "prompt": "Write three sentences about what you will do tomorrow.",
+    "hint": "Crās … ībō. … vidēbō. … faciam."
+   },
+   "tell": {
+    "prompt": "Bargain with the sailor: ask him to take you across and offer him something.",
+    "model": "Portā nōs trāns flūmen! Tibi pānem dabimus."
+   }
+  },
+  {
+   "id": "canis.6",
+   "title": "In silvā",
+   "titleEn": "In the forest",
+   "review": "unreviewed",
+   "lines": [
+    [
+     "Nox erat et lūna in caelō erat.",
+     "It was night and the moon was in the sky."
+    ],
+    [
+     "Mārcus et Iūlia in silvā ambulābant.",
+     "Marcus and Julia were walking in the forest."
+    ],
+    [
+     "Viam nōn vidēbant.",
+     "They could not see the path."
+    ],
+    [
+     "Iūlia timēbat, sed nōn lacrimābat.",
+     "Julia was afraid, but she was not crying."
+    ],
+    [
+     "“Timēsne?” rogāvit.",
+     "“Are you afraid?” she asked."
+    ],
+    [
+     "“Nōn timeō,” Mārcus respondit, sed timēbat.",
+     "“I am not afraid,” Marcus answered, but he was."
+    ],
+    [
+     "Tum lupum audīvērunt!",
+     "Then they heard a wolf!"
+    ],
+    [
+     "Puerī sub magnā arbore sēdērunt et tacuērunt.",
+     "The children sat under a big tree and kept quiet."
+    ],
+    [
+     "Diū ibi mānsērunt.",
+     "They stayed there a long time."
+    ],
+    [
+     "Tandem canem audīvērunt.",
+     "At last they heard a dog."
+    ],
+    [
+     "“Canis noster est!” clāmāvit Iūlia.",
+     "“It's our dog!” Julia shouted."
+    ],
+    [
+     "Tum lūcem vīdērunt: parva casa erat.",
+     "Then they saw a light: it was a small cottage."
+    ]
+   ],
+   "questions": [
+    {
+     "q": "Quid in caelō erat?",
+     "options": [
+      "Lūna.",
+      "Sōl.",
+      "Arbor.",
+      "Lupus."
+     ],
+     "line": 0
+    },
+    {
+     "q": "Timēbatne Mārcus?",
+     "options": [
+      "Ita, timēbat.",
+      "Nōn, rīdēbat.",
+      "Nōn, dormiēbat.",
+      "Nōn, cantābat."
+     ],
+     "line": 5
+    },
+    {
+     "q": "Ubi puerī sēdērunt?",
+     "options": [
+      "Sub magnā arbore.",
+      "In parvā casā.",
+      "Prope flūmen.",
+      "In hortō."
+     ],
+     "line": 7
+    },
+    {
+     "q": "Quid puerī prīmum audīvērunt?",
+     "options": [
+      "Lupum.",
+      "Canem.",
+      "Nautam.",
+      "Mātrem."
+     ],
+     "line": 6
+    },
+    {
+     "q": "Quid tandem vīdērunt?",
+     "options": [
+      "Lūcem et casam.",
+      "Lupum et arborem.",
+      "Flūmen et nautam.",
+      "Patrem et mātrem."
+     ],
+     "line": 11
+    }
+   ],
+   "write": {
+    "q": "Ubi puerī sēdērunt?",
+    "en": "Answer in Latin.",
+    "accept": [
+     "Puerī sub magnā arbore sēdērunt.",
+     "Sub magnā arbore sēdērunt.",
+     "Sub arbore sēdērunt.",
+     "Sub magnā arbore.",
+     "Sub arbore."
+    ]
+   },
+   "compose": {
+    "prompt": "Describe a night you remember: what was there, what you heard, what you did.",
+    "hint": "Nox erat… audīvī… timēbam…"
+   },
+   "tell": {
+    "prompt": "Tell the night in the forest in the past tense, in at least four sentences.",
+    "model": "Puerī in silvā ambulābant. Lupum audīvērunt. Sub arbore sēdērunt. Tandem lūcem vīdērunt."
+   }
+  },
+  {
+   "id": "canis.7",
+   "title": "Agricola",
+   "titleEn": "The farmer",
+   "review": "unreviewed",
+   "lines": [
+    [
+     "In casā agricola cum uxōre habitābat.",
+     "A farmer lived in the cottage with his wife."
+    ],
+    [
+     "Agricola portam aperuit et puerōs vīdit.",
+     "The farmer opened the door and saw the children."
+    ],
+    [
+     "“Quī estis? Cūr nocte in silvā ambulātis?”",
+     "“Who are you? Why are you walking in the forest at night?”"
+    ],
+    [
+     "Mārcus omnia narrāvit.",
+     "Marcus told him everything."
+    ],
+    [
+     "Uxor agricolae puerīs pānem et aquam dedit.",
+     "The farmer's wife gave the children bread and water."
+    ],
+    [
+     "Tum canis niger ē casā cucurrit!",
+     "Then a black dog ran out of the cottage!"
+    ],
+    [
+     "Canis Iūliam vīdit et laetus erat.",
+     "The dog saw Julia and was happy."
+    ],
+    [
+     "“Hic canis ad nōs vēnit,” dīxit agricola, “quia lupum timēbat.”",
+     "“This dog came to us,” said the farmer, “because he was afraid of a wolf.”"
+    ],
+    [
+     "Iūlia canem tenuit et diū rīsit.",
+     "Julia held the dog and laughed for a long time."
+    ],
+    [
+     "Agricola dīxit: “Crās māne ego vōs domum dūcam.”",
+     "The farmer said: “Tomorrow morning I will take you home.”"
+    ]
+   ],
+   "questions": [
+    {
+     "q": "Quis portam aperuit?",
+     "options": [
+      "Agricola.",
+      "Mārcus.",
+      "Uxor agricolae.",
+      "Nauta."
+     ],
+     "line": 1
+    },
+    {
+     "q": "Quid uxor agricolae puerīs dedit?",
+     "options": [
+      "Pānem et aquam.",
+      "Carnem et vīnum.",
+      "Cāseum et pānem.",
+      "Canem."
+     ],
+     "line": 4
+    },
+    {
+     "q": "Cūr canis ad casam vēnit?",
+     "options": [
+      "Quia lupum timēbat.",
+      "Quia ēsuriēbat.",
+      "Quia agricolam amābat.",
+      "Quia nox nōn erat."
+     ],
+     "line": 7
+    },
+    {
+     "q": "Quis rīsit?",
+     "options": [
+      "Iūlia.",
+      "Mārcus.",
+      "Agricola.",
+      "Uxor."
+     ],
+     "line": 8
+    },
+    {
+     "q": "Quandō agricola puerōs domum dūcet?",
+     "options": [
+      "Crās māne.",
+      "Hodiē nocte.",
+      "Herī.",
+      "Vesperī."
+     ],
+     "line": 9
+    }
+   ],
+   "write": {
+    "q": "Quem canis vīdit?",
+    "en": "Answer in Latin.",
+    "accept": [
+     "Canis Iūliam vīdit.",
+     "Iūliam vīdit.",
+     "Iūliam canis vīdit.",
+     "Iūliam."
+    ]
+   },
+   "compose": {
+    "prompt": "Thank the farmer and his wife. Write what you say to them.",
+    "hint": "Grātiās vōbīs agō, quia…"
+   },
+   "tell": {
+    "prompt": "The farmer asks who you are and why you are out at night. Answer him aloud.",
+    "model": "Mārcus sum, et haec soror mea est. Canem nostrum quaerimus."
+   }
+  },
+  {
+   "id": "canis.8",
+   "title": "Domum",
+   "titleEn": "Home",
+   "review": "unreviewed",
+   "lines": [
+    [
+     "Māne agricola puerōs domum dūxit.",
+     "In the morning the farmer took the children home."
+    ],
+    [
+     "Māter et pater in viā stābant.",
+     "Their mother and father were standing in the road."
+    ],
+    [
+     "Tōtam noctem puerōs quaesīvērunt.",
+     "They searched for the children all night."
+    ],
+    [
+     "Māter, quae lacrimābat, Iūliam et Mārcum vīdit et clāmāvit.",
+     "Their mother, who was crying, saw Julia and Marcus and cried out."
+    ],
+    [
+     "Pater prīmum tacēbat, deinde rogāvit: “Ubi fuistis?”",
+     "At first their father was silent, then he asked: “Where have you been?”"
+    ],
+    [
+     "Mārcus dīxit: “Ego portam aperuī. Canis propter mē fūgit.”",
+     "Marcus said: “I opened the door. The dog ran away because of me.”"
+    ],
+    [
+     "Pater diū tacuit.",
+     "His father was silent for a long time."
+    ],
+    [
+     "Tum dīxit: “Bene est, quia vēra dīxistī. Sed hodiē tū canem lavābis!”",
+     "Then he said: “Good, because you have told the truth. But today you will wash the dog!”"
+    ],
+    [
+     "Canis, quī omnia audīvit, sub mēnsam fūgit.",
+     "The dog, who heard everything, fled under the table."
+    ]
+   ],
+   "questions": [
+    {
+     "q": "Quis puerōs domum dūxit?",
+     "options": [
+      "Agricola.",
+      "Nauta.",
+      "Mercātor.",
+      "Pater."
+     ],
+     "line": 0
+    },
+    {
+     "q": "Quis lacrimābat?",
+     "options": [
+      "Māter.",
+      "Iūlia.",
+      "Mārcus.",
+      "Pater."
+     ],
+     "line": 3
+    },
+    {
+     "q": "Cūr canis fūgit?",
+     "options": [
+      "Quia Mārcus portam aperuit.",
+      "Quia Iūlia clāmāvit.",
+      "Quia mātrem vīdit.",
+      "Quia pater vēnit."
+     ],
+     "line": 5
+    },
+    {
+     "q": "Quid Mārcus hodiē faciet?",
+     "options": [
+      "Canem lavābit.",
+      "Ad silvam ībit.",
+      "Carnem emet.",
+      "Mātrem vocābit."
+     ],
+     "line": 7
+    },
+    {
+     "q": "Quō canis nunc fūgit?",
+     "options": [
+      "Sub mēnsam.",
+      "Ad flūmen.",
+      "In silvam.",
+      "In forum."
+     ],
+     "line": 8
+    }
+   ],
+   "write": {
+    "q": "Quis portam aperuit?",
+    "en": "Answer in Latin.",
+    "accept": [
+     "Mārcus portam aperuit.",
+     "Mārcus aperuit.",
+     "Portam Mārcus aperuit.",
+     "Mārcus."
+    ]
+   },
+   "compose": {
+    "prompt": "Retell the whole story in five or six sentences of your own.",
+    "hint": "Canis fūgit. Puerī… Tandem…"
+   },
+   "tell": {
+    "prompt": "Tell the whole story aloud, start to finish, without looking.",
+    "model": "Canis fūgit, quia Mārcus portam aperuit. Puerī in forō et prope flūmen quaesīvērunt. Nocte in silvā erant. Tandem canem in casā agricolae invēnērunt."
+   }
+  }
+ ]
+}

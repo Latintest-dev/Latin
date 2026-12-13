@@ -260,7 +260,7 @@
 {"id":"rursus","lemma":"rursus","pos":"adv","form":"rursus","gloss":"again, back"},
 {"id":"inde","lemma":"inde","pos":"adv","form":"inde","gloss":"from there, then"},
 {"id":"interea","lemma":"interea","pos":"adv","form":"interea","gloss":"meanwhile"},
-{"id":"adhuc","lemma":"adhuc","pos":"adv","form":"adhuc","gloss":"still, so far"},
+{"id":"adhuc","lemma":"adhūc","pos":"adv","form":"adhūc","gloss":"still, so far"},
 {"id":"nondum","lemma":"nōndum","pos":"adv","form":"nōndum","gloss":"not yet"},
 {"id":"numquam","lemma":"numquam","pos":"adv","form":"numquam","gloss":"never"},
 {"id":"tandem","lemma":"tandem","pos":"adv","form":"tandem","gloss":"at last, finally"},

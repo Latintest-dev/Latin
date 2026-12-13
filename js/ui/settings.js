@@ -4,7 +4,7 @@ import { APP_VERSION } from '../version.js';
 import { SETTINGS, settingValue } from '../core/settings.js';
 import { buildQueue } from '../core/modes.js';
 import { queueContext } from '../core/context.js';
-import { countKinds, dueItems, MAX_DUE } from '../core/scheduler.js';
+import { countKinds, dueItems, newShare } from '../core/scheduler.js';
 
 export { APP_VERSION };
 
@@ -47,7 +47,7 @@ export function renderSettings(root, app) {
   const doImport = async (text) => {
     try {
       const sum = await store.importData(JSON.parse(text));
-      say(`Imported: ${sum.items} sentences, ${sum.skills} skills, ${sum.mistakes} mistakes updated or added.`);
+      say(`Imported: ${sum.items} study records, ${sum.skills} skills, ${sum.mistakes} mistakes updated or added.`);
     } catch (e) {
       say(`Import failed: ${e.message}`, true);
     }
@@ -84,8 +84,8 @@ export function renderSettings(root, app) {
     preview.replaceChildren(
       h('p', { class: 'eyebrow' }, 'Your next Continue'),
       h('p', { class: 'preview-line' }, `${k.review} to review · ${newSent} new sentences · ${newWords} new words`),
-      ...(dueAll > MAX_DUE
-        ? [h('p', { class: 'hold' }, `New material is paused while ${dueAll} reviews are due, so the settings below cannot add anything yet. Catch up to ${MAX_DUE} or fewer and they apply.`)]
+      ...(newShare(dueAll, settingValue(store.state.settings, 'reviewLimit')) < 1
+        ? [h('p', { class: 'hold' }, `${dueAll} reviews are due, so new material is ${newShare(dueAll, settingValue(store.state.settings, 'reviewLimit')) ? 'at half speed' : 'paused'} until you catch up.`)]
         : []));
   };
   const changed = (key, value) => { store.setSetting(key, value); drawPreview(); };

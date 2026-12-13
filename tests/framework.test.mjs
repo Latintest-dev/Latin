@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFromDisk } from '../tools/validate.mjs';
 import { loadContent } from '../js/core/content.js';
-import { PACKS } from '../js/modules/registry.js';
+import { PACKS, READINGS } from '../js/modules/registry.js';
 import { SETTINGS, DEFAULT_SETTINGS } from '../js/core/settings.js';
 import { MODES, FORMS_COUNT, lessonWordCards, studiedWords, buildQueue } from '../js/core/modes.js';
 import { PRESENT } from '../js/ui/modes.js';
@@ -72,8 +72,13 @@ test('every kind of item has all of its wording', () => {
 
 test('every content folder is a registered track, and every registered track has its folder', async () => {
   const dirs = [];
-  for (const name of await readdir(path.join(ROOT, 'content'))) if ((await stat(path.join(ROOT, 'content', name))).isDirectory() && name !== 'lexicon') dirs.push(name);
+  for (const name of await readdir(path.join(ROOT, 'content'))) if ((await stat(path.join(ROOT, 'content', name))).isDirectory() && name !== 'lexicon' && name !== 'reading') dirs.push(name);
   assert.deepEqual(dirs.sort(), PACKS.map((p) => p.id).sort(), 'content/ folders and js/modules/registry.js disagree');
+});
+
+test('every story file is registered, and nothing in content/reading is unlisted', async () => {
+  const onDisk = (await readdir(path.join(ROOT, 'content/reading'))).map((f) => `content/reading/${f}`);
+  assert.deepEqual(onDisk.sort(), [...READINGS].sort());
 });
 
 test('every lexicon file named in the index exists and nothing in content/lexicon is unlisted', async () => {

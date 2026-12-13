@@ -2,16 +2,16 @@
   {
     "id": "daily.1.01", "review": "unreviewed",
     "en": "I am hungry.",
-    "la": "Esuriō.",
-    "accept": ["Ego esuriō."],
-    "fill": "Esuriō",
+    "la": "Ēsuriō.",
+    "accept": ["Ego ēsuriō."],
+    "fill": "Ēsuriō",
     "skills": ["verb.1sg.pres", "vocab.needs"],
     "tag": "-iō = I (1st person singular)",
     "explain": "The ending -iō means 'I', so no separate word is needed. _Ego_ ('I') would only add emphasis. _esurīre_ is built from _edere_ (to eat): literally 'to want to eat'.",
     "distractors": [
       ["Sitiō.", "_sitiō_ = 'I am thirsty'."],
       ["Esurīs.", "-īs is the 'you' ending: 'You are hungry'."],
-      ["Esurit.", "-it is the 'he/she' ending: 'He/she is hungry'."]
+      ["Ēsurit.", "-it is the 'he/she' ending: 'He/she is hungry'."]
     ]
   },
   {
@@ -22,9 +22,9 @@
     "fill": "Sitiō",
     "skills": ["verb.1sg.pres", "vocab.needs"],
     "tag": "-iō = I (1st person singular)",
-    "explain": "_sitiō_ = 'I am thirsty'. Same -iō ending as _esuriō_.",
+    "explain": "_sitiō_ = 'I am thirsty'. Same -iō ending as _ēsuriō_.",
     "distractors": [
-      ["Esuriō.", "_esuriō_ = 'I am hungry'."],
+      ["Ēsuriō.", "_ēsuriō_ = 'I am hungry'."],
       ["Sitīs.", "-īs is the 'you' ending: 'You are thirsty'."],
       ["Sitit.", "-it is the 'he/she' ending: 'He/she is thirsty'."]
     ]
@@ -32,15 +32,15 @@
   {
     "id": "daily.1.03", "review": "unreviewed",
     "en": "I am hungry and thirsty.",
-    "la": "Esuriō et sitiō.",
-    "accept": ["Sitiō et esuriō.", "Ego esuriō et sitiō."],
+    "la": "Ēsuriō et sitiō.",
+    "accept": ["Sitiō et ēsuriō.", "Ego ēsuriō et sitiō."],
     "fill": "sitiō",
     "skills": ["verb.1sg.pres", "vocab.needs"],
     "tag": "two I-verbs joined by et",
     "explain": "_et_ joins the two verbs. Both share the same subject 'I', shown by the ending -iō on each.",
     "distractors": [
       ["Esurīs et sitīs.", "These are 'you' forms: 'You are hungry and thirsty'."],
-      ["Esuriō et edō.", "'I am hungry and I eat'."],
+      ["Ēsuriō et edō.", "'I am hungry and I eat'."],
       ["Sitiō et dormiō.", "'I am thirsty and I sleep'."]
     ]
   },
@@ -109,7 +109,7 @@
     "fill": "Dormiō",
     "skills": ["verb.1sg.pres", "vocab.actions"],
     "tag": "-iō = I (1st person singular)",
-    "explain": "_dormiō_ = 'I sleep', with the same -iō ending as _esuriō_ and _sitiō_.",
+    "explain": "_dormiō_ = 'I sleep', with the same -iō ending as _ēsuriō_ and _sitiō_.",
     "distractors": [
       ["Dormīs.", "-īs is the 'you' ending: 'You sleep'."],
       ["Dormit.", "-it is the 'he/she' ending: 'He/she sleeps'."],

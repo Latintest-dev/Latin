@@ -92,10 +92,10 @@ test('Continue gives sentences and words separate budgets, and holds both back u
   assert.ok(lessonOnly.filter((e) => e.kind === 'new' && !isWord(e)).length <= 6);
   const tailOnly = buildQueue({ ...base, itemStates: store.state.items, newWords: 0, tailWords: 3 });
   assert.equal(tailOnly.filter((e) => e.kind === 'new' && isWord(e)).length, 3);
-  // a big backlog: nothing new at all
+  // a pile-up (more than three sessions of reviews): nothing new at all
   const due = { ...newItemState(), intro: true, lvl: 2, box: 2, due: clock - DAY };
   content.packs[0].units[0].items.concat(content.packs[1].units[0].items).slice(0, 14).forEach((it) => store.putItem(it.id, { ...due }));
-  const held = buildQueue({ ...base, itemStates: store.state.items, newWords: 4, tailWords: 2 });
+  const held = buildQueue({ ...base, itemStates: store.state.items, reviewLimit: 4, newWords: 4, tailWords: 2 });
   assert.equal(held.filter((e) => e.kind === 'new').length, 0);
 });
 
